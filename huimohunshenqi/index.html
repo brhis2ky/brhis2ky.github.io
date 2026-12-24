@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绘墨魂神器合_国风绘画创作神器合辑_水墨数字艺术工具</title>
+<meta name="description" content="绘墨魂神器合，汇集水墨笔刷、宣纸质感与国风配色工具，为插画师与东方美学爱好者提供绘图神器合辑、使用解析与创作实例。">
+<meta name="keywords" content="绘墨魂神器合,水墨绘画工具,国风插画神器,数字水墨笔刷">
+<meta name="author" content="绘墨魂">
+<meta property="og:title" content="绘墨魂神器合｜国风水墨绘画工具合辑">
+<meta property="og:description" content="绘墨魂神器合：从笔刷到宣纸肌理，一份可落地的东方水墨数字创作工具合辑。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.huimohun.example/">
+<style>
+:root{
+  --ink:#1d2733;
+  --ink-soft:#3d4a5c;
+  --paper:#f4f6f8;
+  --surface:#ffffff;
+  --primary:#2f6f6a;
+  --primary-dark:#21514d;
+  --accent:#c0703a;
+  --line:#dde3e9;
+  --muted:#6b7787;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(29,39,51,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.5px,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--primary-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+p{margin:0 0 1em;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.06em;
+  color:var(--primary-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.nav{}
+.nav ul{display:flex;gap:.3rem;flex-wrap:wrap;}
+.nav a{
+  display:block;padding:.42rem .78rem;border-radius:10px;
+  font-size:.95rem;color:var(--ink-soft);transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a.is-active{background:rgba(47,111,106,.12);color:var(--primary-dark);}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#eef4f3 0%,#f7f4ef 55%,#eef1f6 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-20%;width:46vw;height:46vw;
+  background:radial-gradient(circle at 40% 40%,rgba(47,111,106,.16),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{
+  max-width:var(--maxw);margin:0 auto;padding:clamp(2.2rem,5vw,4.2rem) 1.2rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,2.8rem);
+  align-items:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-block;font-size:.82rem;letter-spacing:.14em;
+  color:var(--primary-dark);background:rgba(47,111,106,.1);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:.02em;}
+.hero h1 em{font-style:normal;color:var(--primary);}
+.hero-lead{color:var(--ink-soft);font-size:1.03rem;max-width:34em;}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:12px;font-weight:600;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 18px rgba(47,111,106,.32);}
+.btn-primary:hover{background:var(--primary-dark);color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--primary-dark);border-color:var(--line);}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow);color:var(--primary-dark);}
+.hero-figure{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:.7rem;box-shadow:var(--shadow);transform:rotate(-1.2deg);
+}
+.hero-figure figcaption{
+  font-size:.82rem;color:var(--muted);padding:.5rem .4rem 0;text-align:center;
+}
+.big-char{
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:16/10;border-radius:14px;
+  background:radial-gradient(circle at 70% 25%,#dfece9,#eef3f6 60%,#f8f5ef);
+  font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;letter-spacing:.35em;
+  color:var(--primary-dark);opacity:.9;
+}
+
+/* 通用区块 */
+.section{max-width:var(--maxw);margin:0 auto;padding:clamp(2.4rem,5vw,4rem) 1.2rem;}
+.section-head{margin-bottom:1.8rem;max-width:44em;}
+.eyebrow{
+  font-size:.8rem;letter-spacing:.18em;color:var(--accent);
+  text-transform:uppercase;font-weight:700;display:block;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);}
+.section-head p{color:var(--muted);margin:0;}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(47,111,106,.4);}
+.card h3{font-size:1.06rem;margin-bottom:.4rem;}
+.card p{color:var(--ink-soft);font-size:.95rem;margin:0;}
+.card .tagline{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.06em;display:block;margin-bottom:.4rem;}
+
+/* 筛选条 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+  margin-bottom:1.4rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.38rem .95rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark);}
+.chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary);}
+.search-wrap{margin-left:auto;position:relative;}
+.search-wrap input{
+  padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.94rem;width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(47,111,106,.16);}
+.empty-tip{display:none;color:var(--muted);padding:1rem 0;}
+.empty-tip.show{display:block;}
+
+/* 工具卡片 */
+.tool-card{display:flex;flex-direction:column;gap:.7rem;}
+.tool-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);}
+.tool-actions{display:flex;gap:.5rem;margin-top:auto;}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem .4rem;font-size:.86rem;color:var(--ink-soft);cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary-dark);}
+.mini-btn.liked{background:rgba(192,112,58,.12);color:var(--accent);border-color:var(--accent);}
+.mini-btn.saved{background:rgba(47,111,106,.14);color:var(--primary-dark);border-color:var(--primary);}
+
+/* 深度解析 */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.num-list{counter-reset:n;margin-top:1rem;}
+.num-list li{
+  counter-increment:n;position:relative;padding-left:2.4rem;margin-bottom:.9rem;color:var(--ink-soft);
+}
+.num-list li::before{
+  content:counter(n);position:absolute;left:0;top:.15rem;
+  width:1.6rem;height:1.6rem;border-radius:50%;background:rgba(47,111,106,.14);
+  color:var(--primary-dark);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;
+}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .arrow{transition:transform .25s;color:var(--primary);}
+.faq-q[aria-expanded="true"] .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 1.1rem 1rem;margin:0;color:var(--ink-soft);font-size:.95rem;}
+.faq-item.open .faq-a{max-height:320px;}
+
+/* 流程时间线 */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.tl-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+.tl-item span{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--primary);padding:.15rem .6rem;border-radius:999px;margin-bottom:.6rem;}
+.tl-item h3{font-size:1rem;margin-bottom:.3rem;}
+.tl-item p{font-size:.92rem;color:var(--ink-soft);margin:0;}
+
+/* 页脚 */
+.site-footer{background:#1d2733;color:#c7d2de;padding:2.6rem 1.2rem 1.6rem;}
+.footer-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer a{color:#c7d2de;}
+.site-footer a:hover{color:#fff;}
+.site-footer p{font-size:.92rem;color:#9fb0c1;}
+.footer-bottom{
+  max-width:var(--maxw);margin:1.8rem auto 0;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#8c9db0;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast 与 回到顶部 */
+#toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:none;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(47,111,106,.36);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--primary-dark);transform:translateY(-3px);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-figure{transform:none;max-width:640px;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .timeline{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);display:none;
+    padding:.6rem 1.2rem 1rem;box-shadow:var(--shadow);
+  }
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.15rem;}
+  .nav a{padding:.65rem .7rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .timeline{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;}
+  .search-wrap{margin-left:0;width:100%;}
+  .search-wrap input{width:100%;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>绘墨魂</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#collection">神器合辑</a></li>
+        <li><a href="#craft">笔墨解析</a></li>
+        <li><a href="#workflow">创作流程</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">东方水墨 · 数字创作</span>
+        <h1 id="hero-title">绘墨魂神器合：把<em>水墨魂</em>装进你的画笔</h1>
+        <p class="hero-lead">绘墨魂神器合是一份持续更新的国风绘画工具合辑。我们围绕水墨笔刷、宣纸肌理、矿物配色与后期氛围，整理出一套可复用的创作组合，帮助插画师、设计师与东方美学爱好者少走弯路，快速找到适合自己的那支笔。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#collection">查看神器合辑</a>
+          <a class="btn btn-ghost" href="#craft">了解笔墨解析</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="big-char" aria-hidden="true">水墨</div>
+        <figcaption>绘墨魂神器合 · 水墨笔触与宣纸质感示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="collection" aria-labelledby="collection-title">
+    <div class="section-head">
+      <span class="eyebrow">Collection</span>
+      <h2 id="collection-title">绘墨魂神器合：八大常驻工具</h2>
+      <p>下面这些工具构成了绘墨魂神器合的核心骨架。你可以按类别筛选，也可以直接输入名称查找，点击“赞”与“收藏”记录你的常用搭配。</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="工具筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="brush" aria-pressed="false">笔刷</button>
+      <button class="chip" data-filter="paper" aria-pressed="false">纸感</button>
+      <button class="chip" data-filter="color" aria-pressed="false">配色</button>
+      <button class="chip" data-filter="finish" aria-pressed="false">后期</button>
+      <div class="search-wrap">
+        <input type="search" id="toolSearch" placeholder="搜索工具名称…" aria-label="搜索工具名称">
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="toolGrid">
+
+      <article class="card tool-card" data-cat="brush" data-name="墨韵枯笔笔刷">
+        <span class="tagline">笔刷 · 飞白</span>
+        <h3>墨韵枯笔笔刷</h3>
+        <p>高景深枯笔笔刷，落笔即出飞白与断墨，适合山石皴擦与老树枝干。压感灵敏度高，轻压走线、重压铺面，一笔之内即可完成浓淡过渡。</p>
+        <div class="tool-meta"><span>适合：山水 / 写意</span><span>难度：★★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="126">♡ 赞 126</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="brush" data-name="行云流水线稿">
+        <span class="tagline">笔刷 · 线描</span>
+        <h3>行云流水线稿</h3>
+        <p>模拟柔毫中锋的匀速线，线条首尾自然收尖，抖动修正适中，兼顾手写速度与工笔细腻度。用于人物衣纹、云气与建筑轮廓都很稳定。</p>
+        <div class="tool-meta"><span>适合：人物 / 建筑</span><span>难度：★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="98">♡ 赞 98</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="paper" data-name="仿古宣纸肌理叠层">
+        <span class="tagline">纸感 · 叠层</span>
+        <h3>仿古宣纸肌理叠层</h3>
+        <p>把生宣的纤维颗粒与熟宣的平滑感拆成两个独立图层，可单独调节不透明度。叠加大面积淡墨渲染时，能明显减少数字化带来的“塑料感”。</p>
+        <div class="tool-meta"><span>适合：大幅渲染</span><span>难度：★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="154">♡ 赞 154</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="paper" data-name="水痕洇染贴图">
+        <span class="tagline">纸感 · 洇染</span>
+        <h3>水痕洇染贴图</h3>
+        <p>一组透明底水痕与墨晕贴图，叠在暗部边缘能还原纸张吃墨后的自然扩散。配合正片叠底与滤色两种模式，可分别处理厚重墨块与轻盈水汽。</p>
+        <div class="tool-meta"><span>适合：氛围渲染</span><span>难度：★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="87">♡ 赞 87</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="color" data-name="青绿设色色卡">
+        <span class="tagline">配色 · 石青</span>
+        <h3>青绿设色色卡</h3>
+        <p>以石青、石绿、赭石、藤黄为骨架的东方色卡，附带各色在明度、饱和度上的安全区间，方便在数码画布上直接吸色使用，避免整体发灰。</p>
+        <div class="tool-meta"><span>适合：青绿山水</span><span>难度：★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="112">♡ 赞 112</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="color" data-name="墨分五色渐变库">
+        <span class="tagline">配色 · 墨阶</span>
+        <h3>墨分五色渐变库</h3>
+        <p>把焦、浓、重、淡、清五个层次做成可调渐变，随手拖一笔就能得到有层次的墨色过渡。附赠冷墨与暖墨两套版本，便于与不同底色相处。</p>
+        <div class="tool-meta"><span>适合：水墨写意</span><span>难度：★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="133">♡ 赞 133</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="finish" data-name="留白光晕氛围层">
+        <span class="tagline">后期 · 光晕</span>
+        <h3>留白光晕氛围层</h3>
+        <p>用于收尾阶段的柔光与留白控制，把画面中心亮度轻轻提起来，让主体从纸面浮现。参数克制，不破坏墨色本身的干湿变化。</p>
+        <div class="tool-meta"><span>适合：成稿收尾</span><span>难度：★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="76">♡ 赞 76</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="finish" data-name="题跋印章组件">
+        <span class="tagline">后期 · 章法</span>
+        <h3>题跋印章组件</h3>
+        <p>包含朱文、白文印章样式的矢量组件与竖排题跋参考线，解决国风作品最后一步的落款问题。所有组件均可单独改色与调整残缺度。</p>
+        <div class="tool-meta"><span>适合：落款 / 装帧</span><span>难度：★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="69">♡ 赞 69</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" data-cat="brush" data-name="水雾湿边喷枪">
+        <span class="tagline">笔刷 · 湿边</span>
+        <h3>水雾湿边喷枪</h3>
+        <p>边缘带湿痕的柔边喷枪，用来铺远山雾带与水面反光最为省事。可通过混合模式快速切换为高光与暗部两种用途。</p>
+        <div class="tool-meta"><span>适合：远景 / 水汽</span><span>难度：★★</span></div>
+        <div class="tool-actions">
+          <button class="mini-btn like-btn" data-count="91">♡ 赞 91</button>
+          <button class="mini-btn save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到匹配的工具，试试更换关键词或切换分类。</p>
+  </section>
+
+  <section class="section alt" id="craft" aria-labelledby="craft-title">
+    <div class="section-head">
+      <span class="eyebrow">Craft</span>
+      <h2 id="craft-title">绘墨魂神器合背后的笔墨逻辑</h2>
+      <p>工具只是入口，理解水墨的运行方式，才能让组合真正发挥作用。</p>
+    </div>
+    <div class="split">
+      <div>
+        <p>水墨的魅力来自失控与控制的平衡。数字绘画最大的问题，恰恰是“太可控”——每一笔都干净、均匀，反而失去纸与墨之间的呼吸感。绘墨魂神器合的设计思路，就是人为制造可控范围内的失控：让笔刷自带飞白与断墨，让纸感提供颗粒与洇染，再用手动调整把画面收回到自己想要的秩序里。</p>
+        <p>在实际操作中，我们建议先确定“墨阶”，再谈颜色。一稿之内保持焦浓重淡清的层次稳定，画面就不会松散；颜色只是点缀，青绿或赭石都应服务于墨的骨架。许多看起来高级的国风作品，本质上都在做减法。</p>
+        <ol class="num-list">
+          <li><strong>先纸后笔。</strong>铺一层宣纸肌理并降低不透明度，再开始落笔，能大幅降低后期修补成本。</li>
+          <li><strong>一笔走通。</strong>避免反复描改同一根线条，宁可降低容错也不要用橡皮擦出棉絮感。</li>
+          <li><strong>预留呼吸。</strong>留白不是空，是画面的第二次构图，收尾时再决定要不要填满。</li>
+        </ol>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=70" alt="绘墨魂神器合中的水墨笔刷在宣纸上形成层次墨迹" loading="lazy" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="workflow" aria-labelledby="workflow-title">
+    <div class="section-head">
+      <span class="eyebrow">Workflow</span>
+      <h2 id="workflow-title">用神器合完成一幅水墨作品的四个阶段</h2>
+      <p>从起稿到落款，每个阶段挑一到两个工具，避免一次叠加过多效果。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span>01</span>
+        <h3>起稿定势</h3>
+        <p>用行云流水线稿确定主体位置与动势，线条保持轻，把空间关系先立起来。</p>
+      </div>
+      <div class="tl-item">
+        <span>02</span>
+        <h3>铺墨分层</h3>
+        <p>叠加宣纸肌理，以墨分五色渐变库走大块面，区分远中近三个层次。</p>
+      </div>
+      <div class="tl-item">
+        <span>03</span>
+        <h3>皴擦点睛</h3>
+        <p>用墨韵枯笔笔刷处理山石与树皮，局部加青绿色卡，控制颜色面积不超过画面三成。</p>
+      </div>
+      <div class="tl-item">
+        <span>04</span>
+        <h3>收尾落款</h3>
+        <p>加留白光晕氛围层提亮主体，题跋印章组件完成落款，导出前检查墨阶是否统一。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">关于绘墨魂神器合的常见问题</h2>
+      <p>点击问题即可展开查看。</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">绘墨魂神器合适合零基础用户吗？<span class="arrow" aria-hidden="true">＋</span></button>
+      <div class="faq-a"><p>可以从配色与后期两组工具切入。色卡和印章组件几乎不需要绘画基础，先建立起对东方配色的直觉，再逐步尝试枯笔与线稿笔刷，学习曲线会更平缓。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">这些工具需要特定绘图软件支持吗？<span class="arrow" aria-hidden="true">＋</span></button>
+      <div class="faq-a"><p>笔刷与色卡以通用格式管理，纸感与贴图属于透明图层素材，可在主流绘画软件中导入使用。使用前建议先关闭自动平滑，否则飞白效果会被削弱。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">为什么我的画面总是显得灰？<span class="arrow" aria-hidden="true">＋</span></button>
+      <div class="faq-a"><p>多数情况是墨阶没有拉开。建议用五阶渐变库检查画面是否缺少足够的浓墨与清墨对比，同时降低纸感图层的不透明度，避免整张画被纹理压平。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">绘墨魂神器合会持续更新吗？<span class="arrow" aria-hidden="true">＋</span></button>
+      <div class="faq-a"><p>会。合辑按季度补充新的笔刷与纸感素材，并同步更新搭配建议。你可以在本页对常用工具点赞与收藏，方便下次快速定位。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2 id="about-title">关于绘墨魂</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>我们关注什么</h3>
+        <p>我们关注的是东方美学在数字媒介中的落地方式：不是简单把水墨当滤镜，而是把笔墨的秩序、留白的克制和设色的分寸，转化成可复用的工具与流程。绘墨魂神器合因此更像一份长期维护的创作清单。</p>
+      </div>
+      <div class="card">
+        <h3>适合谁使用</h3>
+        <p>需要快速产出国风视觉的设计师、正在学习写意与工笔的插画作者、为文创与包装寻找东方气质的团队，以及单纯喜欢墨色变化的爱好者。只要愿意动手，这套合辑都能给出一条清晰的上手路径。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>绘墨魂</h3>
+      <p>绘墨魂神器合，持续整理国风绘画工具与创作方法，让每一笔墨色都落在对的地方。</p>
+    </div>
+    <div>
+      <h3>站内导航</h3>
+      <ul>
+        <li><a href="#collection">神器合辑</a></li>
+        <li><a href="#craft">笔墨解析</a></li>
+        <li><a href="#workflow">创作流程</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>站点信息</h3>
+      <ul>
+        <li>更新日期：2026 年 12 月 24 日</li>
+        <li>内容方向：水墨 · 国风 · 数字创作</li>
+        <li>联系邮箱：hello@huimohun.example</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 绘墨魂 · 绘墨魂神器合 版权所有</span>
+    <span>本站内容仅供创作参考</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "绘墨魂",
+  "alternateName": "绘墨魂神器合",
+  "url": "https://www.huimohun.example/",
+  "description": "绘墨魂神器合，汇集水墨笔刷、宣纸质感与国风配色工具，为插画师与东方美学爱好者提供工具合辑与创作解析。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "绘墨魂"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "绘墨魂神器合适合零基础用户吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "可以从配色与后期两组工具切入，先建立东方配色直觉，再逐步尝试枯笔与线稿笔刷。"}
+    },
+    {
+      "@type": "Question",
+      "name": "这些工具需要特定绘图软件支持吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "笔刷与色卡以通用格式管理，纸感与贴图属于透明图层素材，可在主流绘画软件中导入使用。"}
+    },
+    {
+      "@type": "Question",
+      "name": "为什么我的画面总是显得灰？",
+      "acceptedAnswer": {"@type": "Answer", "text": "多数情况是墨阶没有拉开，建议用五阶渐变库检查浓淡对比，并降低纸感图层不透明度。"}
+    },
+    {
+      "@type": "Question",
+      "name": "绘墨魂神器合会持续更新吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "会，合辑按季度补充新的笔刷与纸感素材，并同步更新搭配建议。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastTimer;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('toolSearch');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .tool-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.dataset.cat === activeCat);
+      var nameOk = !q || card.dataset.name.toLowerCase().indexOf(q) > -1 || card.textContent.toLowerCase().indexOf(q) > -1;
+      var visible = catOk && nameOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyTip.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.dataset.count, 10);
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = liked ? ('♥ 已赞 ' + (base + 1)) : ('♡ 赞 ' + base);
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入你的收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['top','collection','craft','workflow','faq'];
+  var navLinks = document.querySelectorAll('.nav a');
+  window.addEventListener('scroll', function(){
+    var cur = 'top';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= 120) cur = id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
